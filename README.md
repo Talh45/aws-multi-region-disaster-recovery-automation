@@ -30,6 +30,9 @@ flowchart TD
     E --> F["Nginx Web Server"]
     F --> G["Recovered Nova Website"]
 
+```
+
+
 ## AWS Services and Technologies
 
 | Technology | Purpose |
@@ -113,3 +116,15 @@ The following were successfully verified:
 ![Recovery IAM Role](screenshots/09-recovery-iam-role.png)
 
 ![Recovered Nova Website](screenshots/10-recovered-nova-website.png)
+
+## Future Improvements
+
+This project demonstrates a working multi-region disaster recovery prototype. For a production environment, the following improvements could be implemented:
+
+- **Application Health Monitoring:** Implement HTTP health checks to detect application failures, not just EC2 instance state changes.
+- **Automated Traffic Failover:** Integrate Route 53 health checks and DNS failover to redirect users to the recovery region.
+- **Infrastructure as Code:** Use Terraform or AWS CloudFormation to automate infrastructure provisioning.
+- **Monitoring and Alerting:** Integrate Amazon CloudWatch for infrastructure monitoring, recovery events, and operational alerts.
+- **RTO and RPO Measurement:** Establish and measure recovery time and data recovery objectives through repeated disaster recovery tests.
+- **Automated Recovery Validation:** Verify Nginx service health and website availability before considering recovery successful.
+- **Failback Strategy:** Implement a controlled process to restore services to the primary region after the failure is resolved.
