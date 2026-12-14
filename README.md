@@ -1,22 +1,23 @@
 # Nova – AWS Multi-Region Disaster Recovery Automation
 
+
+## Problem Statement
+
+Financial services and fintech platforms, particularly payment systems, rely on high availability to support uninterrupted transactions and critical business operations. An outage or disruption affecting the primary infrastructure can lead to service interruptions and impact business continuity.
+
+Disaster recovery strategies address this risk by maintaining backup resources in a separate AWS region. However, restoring services during an incident requires timely provisioning and recovery of application resources. Automating this process can reduce manual intervention and help accelerate service restoration.
+
 ## Project Overview
 
-Nova is a hands-on AWS Disaster Recovery project that demonstrates automated recovery of a static website when its primary EC2 instance becomes unavailable.
+This project demonstrates a multi-region AWS Disaster Recovery prototype designed around the availability requirements of fintech and payment-oriented applications.
 
-The solution uses Amazon S3 Cross-Region Replication to maintain a secondary copy of website files and Python Boto3 to detect primary EC2 failure and provision a replacement EC2 instance in another AWS region.
+It uses Amazon S3 Cross-Region Replication to maintain a secondary copy of website files and a Python Boto3 automation script to detect the unavailability of the primary EC2 instance. Upon detecting a stopped or terminated primary instance, the script provisions a recovery EC2 instance in the secondary AWS region.
 
-The recovery instance automatically installs Nginx and restores the website from the replicated S3 bucket using EC2 User Data.
+The recovery instance uses EC2 User Data to install Nginx and automatically restore the website from the replicated S3 bucket. The disaster recovery workflow was successfully tested by simulating primary instance unavailability and verifying that the website could be accessed from the secondary region.
 
 **Primary Region:** US East (N. Virginia) – `us-east-1`  
 **Recovery Region:** Asia Pacific (Sydney) – `ap-southeast-2`
 
-## Architecture
-
-The project uses two AWS regions:
-
-- **Primary:** US East (N. Virginia) – `us-east-1`
-- **Recovery:** Asia Pacific (Sydney) – `ap-southeast-2`
 
 ### Architecture Diagram
 
@@ -128,3 +129,8 @@ This project demonstrates a working multi-region disaster recovery prototype. Fo
 - **RTO and RPO Measurement:** Establish and measure recovery time and data recovery objectives through repeated disaster recovery tests.
 - **Automated Recovery Validation:** Verify Nginx service health and website availability before considering recovery successful.
 - **Failback Strategy:** Implement a controlled process to restore services to the primary region after the failure is resolved.
+
+## Author
+
+**Talha Khan**  
+Aspiring DevOps Engineer
